@@ -1,0 +1,10 @@
+{
+  "name": "Artemis",
+  "description": "Artemis: Smart Agriculture Monitoring & Prediction System with real-time sensor data, AI-driven crop insights, and anomaly detection.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera",
+    "microphone",
+    "serial"
+  ]
+}

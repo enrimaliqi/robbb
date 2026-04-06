@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user-specific settings and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique identifier for the user." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "photoURL": { "type": "string", "format": "uri", "description": "The user's profile picture URL." },
+        "theme": { "type": "string", "enum": ["light", "dark"], "description": "User's preferred theme." },
+        "location": { "type": "string", "description": "User's farm location." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the account was created." }
+      },
+      "required": ["uid", "email"]
+    },
+    "SensorReading": {
+      "title": "Sensor Reading",
+      "description": "A single point of sensor data.",
+      "type": "object",
+      "properties": {
+        "temp": { "type": "number" },
+        "humidity": { "type": "number" },
+        "soil": { "type": "number" },
+        "co2": { "type": "number" },
+        "gas": { "type": "number" },
+        "timestamp": { "type": "number", "description": "Unix timestamp of the reading." },
+        "source": { "type": "string", "description": "Source of the data (mock, wifi, usb)." }
+      },
+      "required": ["temp", "humidity", "soil", "co2", "gas", "timestamp"]
+    },
+    "Crop": {
+      "title": "Crop Profile",
+      "description": "Settings for a specific crop.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "minTemp": { "type": "number" },
+        "maxTemp": { "type": "number" },
+        "minSoil": { "type": "number" },
+        "maxSoil": { "type": "number" },
+        "description": { "type": "string" }
+      },
+      "required": ["name"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/users/{userId}/readings/{readingId}": {
+      "schema": "SensorReading",
+      "description": "Historical sensor data for a specific user."
+    },
+    "/users/{userId}/crops/{cropId}": {
+      "schema": "Crop",
+      "description": "Custom crop profiles for a specific user."
+    }
+  }
+}
